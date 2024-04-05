@@ -13,24 +13,24 @@ see: [gorails instructions for Ubuntu 22.04 desktop](https://gorails.com/setup/u
     apt-get install git-core zlib1g-dev build-essential libssl-dev libreadline-dev libyaml-dev libsqlite3-dev sqlite3 libxml2-dev libxslt1-dev libcurl4-openssl-dev software-properties-common libffi-dev
     exit
 
-############################################################
-# install asdf to manage both ruby and node versions
-~$ git clone https://github.com/excid3/asdf.git ~/.asdf
-~$ echo '. "$HOME/.asdf/asdf.sh"' >> ~/.bashrc
-~$ echo '. "$HOME/.asdf/completions/asdf.bash"' >> ~/.bashrc
-~$ echo 'legacy_version_file = yes' >> ~/.asdfrc
-~$ echo 'export EDITOR="code --wait"' >> ~/.bashrc
-~$ exec $SHELL
-~$ cat ~/.asdfrc
-  legacy_version_file = yes
-~$ asdf --version
-  v0.14.0-23f4ce5
-~$ asdf plugin add ruby
-~$ asdf plugin add nodejs
-~$ asdf install ruby 3.3.0
-~$ asdf global ruby 3.3.0
-~$ which ruby
-  /home/dave/.asdf/shims/ruby
+### Next, install asdf to manage both ruby and node versions
+
+    git clone https://github.com/excid3/asdf.git ~/.asdf
+    echo '. "$HOME/.asdf/asdf.sh"' >> ~/.bashrc
+    echo '. "$HOME/.asdf/completions/asdf.bash"' >> ~/.bashrc
+    echo 'legacy_version_file = yes' >> ~/.asdfrc
+    echo 'export EDITOR="code --wait"' >> ~/.bashrc
+    exec $SHELL
+    cat ~/.asdfrc
+      # it should show: legacy_version_file = yes
+    asdf --version
+      # it should show: v0.14.0-23f4ce5
+    asdf plugin add ruby
+    asdf plugin add nodejs
+    asdf install ruby 3.3.0
+    asdf global ruby 3.3.0
+    which ruby
+      # it should show: ~/.asdf/shims/ruby
 
 ############################################################
 # update ruby gems
