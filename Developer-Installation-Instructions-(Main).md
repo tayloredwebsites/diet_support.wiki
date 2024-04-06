@@ -66,11 +66,11 @@ see: [gorails instructions for Ubuntu 22.04 desktop](https://gorails.com/setup/u
 
 Note: if you prefer a different editor than vi, such as vim, use that in the instructions below
 
-~$ git config --global user.name "Your Name"
-~$ git config --global user.email your@email
-~$ git config --global core.editor vi
-~$ git config --global alias.log-list 'log --date=iso --graph --pretty=tformat:"%ad, %h, %s" -n 10 --date=local'
-~$ git config --global --list
+    git config --global user.name "Your Name"
+    git config --global user.email your@email
+    git config --global core.editor vi
+    git config --global alias.log-list 'log --date=iso --graph --pretty=tformat:"%ad, %h, %s" -n 10 --date=local'
+    git config --global --list
       # it should show: user.name=Your Name
       #                 user.email=your@email
       #                 core.editor=vi
