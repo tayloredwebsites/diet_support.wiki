@@ -158,14 +158,14 @@ paste in the public key just listed on your terminal
 
     \list
 
-    it should show something like:
-             Name         |        Owner         
-    ----------------------+----------------------
-     glycemic_development | glycemic_development 
-     glycemic_test        | glycemic_test        
-     postgres             | postgres             
-     template0            | postgres             
-     template1            | postgres             
+    # it should show something like:
+    #         Name         |        Owner         
+    #----------------------+----------------------
+    # glycemic_development | glycemic_development 
+    # glycemic_test        | glycemic_test        
+    # postgres             | postgres             
+    # template0            | postgres             
+    # template1            | postgres             
 
 ### Exit Postgresql psql
 
