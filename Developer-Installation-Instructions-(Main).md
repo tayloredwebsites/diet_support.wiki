@@ -158,18 +158,14 @@ paste in the public key just listed on your terminal
 
     \list
 
-it should show something like:
-                                                 List of databases
-             Name         |        Owner         | Encoding |   Collate   |    Ctype    |   Access privileges   
-    ----------------------+----------------------+----------+-------------+-------------+-----------------------
-     glycemic_development | glycemic_development | UTF8     | en_US.UTF-8 | en_US.UTF-8 | 
-     glycemic_test        | glycemic_test        | UTF8     | en_US.UTF-8 | en_US.UTF-8 | 
-     postgres             | postgres             | UTF8     | en_US.UTF-8 | en_US.UTF-8 | 
-     template0            | postgres             | UTF8     | en_US.UTF-8 | en_US.UTF-8 | =c/postgres          +
-                          |                      |          |             |             | postgres=CTc/postgres
-     template1            | postgres             | UTF8     | en_US.UTF-8 | en_US.UTF-8 | =c/postgres          +
-                          |                      |          |             |             | postgres=CTc/postgres
-     (5 rows)
+    it should show something like:
+             Name         |        Owner         
+    ----------------------+----------------------
+     glycemic_development | glycemic_development 
+     glycemic_test        | glycemic_test        
+     postgres             | postgres             
+     template0            | postgres             
+     template1            | postgres             
 
 ### Exit Postgresql psql
 
