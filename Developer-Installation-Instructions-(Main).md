@@ -25,130 +25,140 @@ see: [gorails instructions for Ubuntu 22.04 desktop](https://gorails.com/setup/u
       # it should show: legacy_version_file = yes
     asdf --version
       # it should show: v0.14.0-23f4ce5
+
+### Then install the latest version of ruby (currently 3.3.0)
+
     asdf plugin add ruby
-    asdf plugin add nodejs
     asdf install ruby 3.3.0
     asdf global ruby 3.3.0
     which ruby
       # it should show: ~/.asdf/shims/ruby
 
-############################################################
-# update ruby gems
-~$ gem update --system
-  Ruby Interactive (ri) documentation was installed. ri is kind of like man 
-  pages for Ruby libraries. You may access it like this:
-    ri Classname
-    ri Classname.class_method
-    ri Classname#instance_method
+### Then update ruby gems
 
-############################################################
-# install node 
-~$ asdf install nodejs 20.11.0
-~$ asdf global nodejs 20.11.0
-~$ which node
-  /home/dave/.asdf/shims/node
-~$ node -v
-  v20.11.0
-~$ npm install -g yarn
-  npm notice New minor version of npm available! 10.2.4 -> 10.5.0
-  npm notice Changelog: https://github.com/npm/cli/releases/tag/v10.5.0
-  npm notice Run npm install -g npm@10.5.0 to update!
+    gem update --system
 
-############################################################
-# Install npm
-~$ npm install -g npm@10.5.0
+### Then install node
 
-############################################################
-# make sure we have git installed (comes with Ubuntu?)
-~$ git --version
-  git version 2.34.1
+    asdf plugin add nodejs
+    asdf install nodejs 20.11.0
+    asdf global nodejs 20.11.0
+    which node
+      # it should show: ~/.asdf/shims/node
+    node -v
+      # it should show: v20.11.0
 
-############################################################
-# set up global setting for git, including the log-list alias
-~$ git config --global user.name "Dave Taylor"
-~$ git config --global user.email tayloredwebsites@me.com
+### Then install node
+
+    npm install -g yarn
+      # it should show: npm notice Run npm install -g npm@10.5.0 to update!
+
+### Then install npm
+
+    npm install -g npm@10.5.0
+
+### confirm that we have git installed
+
+    git --version
+      # it should show: git version 2.34.1
+
+### set up global setting for git, including the log-list alias
+
+Note: if you prefer a different editor than vi, such as vim, use that in the instructions below
+
+~$ git config --global user.name "Your Name"
+~$ git config --global user.email your@email
 ~$ git config --global core.editor vi
 ~$ git config --global alias.log-list 'log --date=iso --graph --pretty=tformat:"%ad, %h, %s" -n 10 --date=local'
 ~$ git config --global --list
-  user.name=Dave Taylor
-  user.email=tayloredwebsites@me.com
-  core.editor=vi
-  alias.log-list=log --date=iso --graph --pretty=tformat:"%ad, %h, %s" -n 10 --date=local
+      # it should show: user.name=Your Name
+      #                 user.email=your@email
+      #                 core.editor=vi
+      #                 alias.log-list=log --date=iso --graph --pretty=tformat:"%ad, %h, %s" -n 10 --date=local
 
-############################################################
-# create a public/private key pair (to securely communicate with github), if not there already
-~$ ls -al ~/.ssh
-  total 10
-  drwx------  2 dave dave  2 Mar 27 19:18 .
-  drwxr-x--- 26 dave dave 38 Mar 31 16:11 ..
-~$ ssh-keygen -t ed25519 -C "tayloredwebsites@me.com"
-  Generating public/private ed25519 key pair.
-  Enter file in which to save the key (/home/dave/.ssh/id_ed25519): 
-~$ cat ~/.ssh/id_ed25519.pub
-https://github.com/settings/keys
-  # give a title
-  # enter the public key just listed
+### see if you already have a public/private key pair to securely communicate with github
 
-############################################################
-# attach your computer's public key to my github account
-~$ ssh -T git@github.com
-  The authenticity of host 'github.com (140.82.114.4)' can't be established.
-  ED25519 key fingerprint is SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU.
-  This key is not known by any other names
-  Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
-  Warning: Permanently added 'github.com' (ED25519) to the list of known hosts.
-  Hi tayloredwebsites! You've successfully authenticated, but GitHub does not provide shell access.
+    # see of check for key pairs already existing for your user.
+    ls -al ~/.ssh
 
-############################################################
-# install the version of rails needed for the project
-~$ gem install rails -v 7.1.3
-~$ rails -v
-  Rails 7.1.3
+### create a public/private key pair (to securely communicate with github), if not there already
 
-############################################################
-# install postgresql and the dev library
-~$ sudo apt install postgresql libpq-dev
+    ssh-keygen -t ed25519 -C "tayloredwebsites@me.com"
+      # it should show: Generating public/private ed25519 key pair.
+      # it should show: Enter file in which to save the key (~/.ssh/id_ed25519): 
 
-############################################################
-# make sure the postgresql service is running and enabled
-~$ systemctl status postgresql
+### display the public key to your terminal to copy to github
 
-############################################################
-# Create super user (name) in postgres to match my username
-~$ sudo -u postgres createuser dave -s
-  could not change directory to "/home/dave": Permission denied
+    cat ~/.ssh/id_ed25519.pub
 
-############################################################
-# confirm we can open up psql for the postgres system database as my user (with no errors)
-~$ psql postgres
+### go to your keys page in github to add the new key
 
-############################################################
-# set up the development database and the user who will be the owner of the database.
-# Note: we are using a password of password, since the development environment is not exposed to the internet.
-create database glycemic_development;
-  CREATE DATABASE
-create user glycemic_development with encrypted password 'password';
-  CREATE ROLE
-alter user glycemic_development CREATEDB;
-  ALTER ROLE
-alter database glycemic_development owner to glycemic_development;
-  ALTER DATABASE
+[https://github.com/settings/keys](https://github.com/settings/keys)
 
-############################################################
-# set up test database and the user who will be the owner of the database.
-# Note: we are using a password of password, since the test environment is not exposed to the internet.
-create database glycemic_test;
-  CREATE DATABASE
-create user glycemic_test with encrypted password 'password';
-  CREATE ROLE
-alter user glycemic_test CREATEDB;
-  ALTER ROLE
-alter database glycemic_test owner to glycemic_test;
-  ALTER DATABASE
+give a title
+paste in the public key just listed on your terminal
 
-############################################################
-# confirm databases set up properly, with the owner of the databases matches the database name (by convention):
-=# \list
+### attach your computer's public key to my github account
+
+    ssh -T git@github.com
+      # If you see: The authenticity of host 'github.com (140.82.114.4)' can't be established.
+      #             Are you sure you want to continue connecting (yes/no/[fingerprint])?
+      # Then enter yes so your computer remembers the IP address you have for github
+      # it should show: 
+      #   Hi <yourGithubUserName>! You've successfully authenticated, but GitHub does not provide shell access.
+
+### install the version of rails needed for the project
+
+    gem install rails -v 7.1.3
+    rails -v
+      # it should show:Rails 7.1.3
+
+### install postgresql and the dev library
+
+    sudo apt install postgresql libpq-dev
+
+### make sure the postgresql service is running and enabled
+
+    systemctl status postgresql
+
+### Create super user (name) in postgres to match my username
+
+    sudo -u postgres createuser dave -s
+    # You can ignore the warning: could not change directory to "/home/<ubuntuUserName>": Permission denied
+
+### confirm we can open up psql for the postgres system database as my user (with no errors)
+
+    psql postgres
+
+### set up the development database and the user who will be the owner of the database.
+
+    # Note: we are using a password of password, since the development environment is not exposed to the internet.
+    create database glycemic_development;
+      # it should show: CREATE DATABASE
+    create user glycemic_development with encrypted password 'password';
+      # it should show: CREATE ROLE
+    alter user glycemic_development CREATEDB;
+      # it should show: ALTER ROLE
+    alter database glycemic_development owner to glycemic_development;
+      # it should show: ALTER DATABASE
+
+### set up test database and the user who will be the owner of the database.
+
+    # Note: we are using a password of password, since the test environment is not exposed to the internet.
+    create database glycemic_test;
+      # it should show: CREATE DATABASE
+    create user glycemic_test with encrypted password 'password';
+      # it should show: CREATE ROLE
+    alter user glycemic_test CREATEDB;
+      # it should show: ALTER ROLE
+    alter database glycemic_test owner to glycemic_test;
+      # it should show: ALTER DATABASE
+
+### confirm databases set up properly, with the owner of the databases matches the database name (by convention):
+
+    \list
+
+it should show something like:
                                              List of databases
          Name         |        Owner         | Encoding |   Collate   |    Ctype    |   Access privileges   
 ----------------------+----------------------+----------+-------------+-------------+-----------------------
@@ -161,74 +171,43 @@ alter database glycemic_test owner to glycemic_test;
                       |                      |          |             |             | postgres=CTc/postgres
 (5 rows)
 
-# exit psql
-\q
+### Exit Postgresql psql
 
-############################################################
-# install ruby needed for DietSupport (originally glycemic)
-$ asdf install ruby 3.1.3
-  ...
-  ==> Installed ruby-3.1.3 to /home/dave/.asdf/installs/ruby/3.1.3
-  asdf: Warn: You have configured asdf to preserve downloaded files (with always_keep_download=yes or --keep-download). But
-  asdf: Warn: the current plugin (ruby) does not support that. Downloaded files will not be preserved.
+    exit psql
 
-############################################################
-# install the gems needed for DietSupport
-$ bundle install
+### exit root
+
+    \q
+
+### install ruby needed for DietSupport (originally named glycemic - TODO change this)
+
+    asdf install ruby 3.1.3
+      # you should see: ==> Installed ruby-3.1.3 to ~/.asdf/installs/ruby/3.1.3
+
+### install the gems needed for DietSupport
+
+    bundle install
   Bundler 2.3.26 is running, but your lockfile was generated with 2.4.3. Installing Bundler 2.4.3 and restarting using that version.
   ...
-  Bundle complete! 27 Gemfile dependencies, 102 gems now installed.
-  Use `bundle info [gemname]` to see where a bundled gem is installed.
-  Post-install message from rubyzip:
-  RubyZip 3.0 is coming!
-  **********************
-  The public API of some Rubyzip classes has been modernized to use named
-  parameters for optional arguments. Please check your usage of the
-  following classes:
-    * `Zip::File`
-    * `Zip::Entry`
-    * `Zip::InputStream`
-    * `Zip::OutputStream`
-  Please ensure that your Gemfiles and .gemspecs are suitably restrictive
-  to avoid an unexpected breakage when 3.0 is released (e.g. ~> 2.3.0).
-  See https://github.com/rubyzip/rubyzip for details. The Changelog also
-  lists other enhancements and bugfixes that have been implemented since
-  version 2.3.0.
+      # You should see: Bundle complete! 27 Gemfile dependencies, 102 gems now installed.
 
+### let rails create and populate databases
+    bin/rails db:reset
+      # you should see glycemic_development and glycemic_test databases dropped and created
 
-############################################################
-# TODO: update rubyzip version requirements to:
-#  gem 'rubyzip', '~>2.3.0'
+### confirm migrations are up to date:
 
+    bin/rails db:migrate:status
+      # You should see: up     20230422165418  Start over
 
-############################################################
-# let rails create and populate databases
-bin/rails db:reset
-  Dropped database 'glycemic_development'
-    (13.9ms)  DROP DATABASE IF EXISTS "glycemic_test"
-  Dropped database 'glycemic_test'
-    (39.4ms)  CREATE DATABASE "glycemic_development" ENCODING = 'unicode'
-  Created database 'glycemic_development'
-    (34.1ms)  CREATE DATABASE "glycemic_test" ENCODING = 'unicode'
-  Created database 'glycemic_test'
+### run tests to confirm all is well
 
-############################################################
-# confirm migrations are up to date:
-bin/rails db:migrate:status
-  ...
-  Status   Migration ID    Migration Name
-  --------------------------------------------------
-    up     20230422165418  Start over
+    bin/rails test test
+      # all tests should pass or be skipped.
 
-############################################################
-# run tests
-bin/rails test test
-  (changed _url to _path throughout the app)
+### rebuild app from csv files.
 
-
-############################################################
-# rebuild app from csv files.
-
+See: rebuild database
 
 
 
