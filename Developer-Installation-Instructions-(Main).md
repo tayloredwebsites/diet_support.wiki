@@ -203,7 +203,7 @@ paste in the public key just listed on your terminal
 
 ### rebuild app from csv files.
 
-See: rebuild database
+See: [Rebuild Database](https://github.com/tayloredwebsites/diet_support/wiki/Rebuild-Database)
 
 
 
